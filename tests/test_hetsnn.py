@@ -67,7 +67,8 @@ def test_surrogate_gradient():
     y = SpikeFn.apply(u)
     y.sum().backward()
     assert y.tolist() == [0, 0, 1]
-    assert torch.allclose(u.grad, torch.tensor([1 / 9, 1.0, 1 / 9]))
+    side = 1 / (1 + SpikeFn.slope * 0.1) ** 2
+    assert torch.allclose(u.grad, torch.tensor([side, 1.0, side]))
 
 
 def test_rate_penalty_is_zero_inside_the_band():

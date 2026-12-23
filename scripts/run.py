@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from hetsnn.data import download, load, split_validation  # noqa: E402
-from hetsnn.model import RecurrentSNN  # noqa: E402
+from hetsnn.model import RecurrentSNN, SpikeFn  # noqa: E402
 from hetsnn.train import evaluate, evaluate_gru, fit, fit_gru, time_warp  # noqa: E402
 
 CONDITIONS = {
@@ -45,9 +45,11 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--slope", type=float, default=SpikeFn.slope, help="surrogate gradient, smaller is wider")
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     args = ap.parse_args()
+    SpikeFn.slope = args.slope
 
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     download(args.data)
@@ -103,5 +105,7 @@ if __name__ == "__main__":
                 tau_mem_final=mem[m],
                 tau_syn_final=syn[m],
                 epochs=args.epochs,
+                lr=args.lr,
+                slope=args.slope,
                 seconds=(time.time() - t0) / len(jobs),
             )
