@@ -46,6 +46,7 @@ if __name__ == "__main__":
     ap.add_argument("--epochs", type=int, default=50)
     ap.add_argument("--lr", type=float, default=2e-3)
     ap.add_argument("--slope", type=float, default=SpikeFn.slope, help="surrogate gradient, smaller is wider")
+    ap.add_argument("--out", help="folder under results/, default: runs or validation")
     ap.add_argument("--validate", action="store_true")
     ap.add_argument("--data", type=Path, default=ROOT / "data")
     args = ap.parse_args()
@@ -60,7 +61,7 @@ if __name__ == "__main__":
     else:
         xe, ye, _ = load(args.data, "test")
     x, y, xe, ye = (v.to(dev) for v in (x, y, xe, ye))
-    folder = ROOT / "results" / ("validation" if args.validate else "runs")
+    folder = ROOT / "results" / (args.out or ("validation" if args.validate else "runs"))
     warps = () if args.validate else WARPS
 
     if "gru" in args.cond:
