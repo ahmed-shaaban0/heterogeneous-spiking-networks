@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/ahmed-shaaban0/heterogeneous-spiking-networks/actions/workflows/tests.yml/badge.svg)](https://github.com/ahmed-shaaban0/heterogeneous-spiking-networks/actions/workflows/tests.yml)
 
+*Self-study project, December 2026. The code was written with an AI coding assistant.*
+
 Neurons in the brain forget their input at very different speeds. Artificial spiking networks usually give every neuron the same time constant. Does diversity help a spiking network recognise spoken digits, and does it matter whether the diversity is given or learned?
 
 A recurrent spiking network with 128 neurons is written from scratch in PyTorch and trained on the Spiking Heidelberg Digits. Time constants start equal or mixed, and stay fixed or are learned with the weights.
