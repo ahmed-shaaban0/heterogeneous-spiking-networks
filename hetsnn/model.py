@@ -25,7 +25,7 @@ TAU_MIN, TAU_MAX = 3.0, 500.0
 class SpikeFn(torch.autograd.Function):
     """Heaviside step forward, fast-sigmoid derivative backward (Zenke & Ganguli, 2018)."""
 
-    slope = 20.0
+    slope = 2.5  # wide: chosen on validation data, steeper gradients trained worse
 
     @staticmethod
     def forward(ctx, u):

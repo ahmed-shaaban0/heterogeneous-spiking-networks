@@ -1,8 +1,10 @@
-"""Train every condition with every seed and evaluate on the clean and the time-warped test set.
+r"""Train every condition with every seed and evaluate on the clean and the time-warped test set.
 
-    python scripts/run.py --validate --tau-mem 10 20 40 80 160 --cond hom_fixed het_fixed --seeds 2
-    python scripts/run.py --cond hom_fixed het_fixed hom_learned het_learned --tau-mem 40 --seeds 5
-    python scripts/run.py --cond gru --seeds 5
+    python scripts/run.py --validate --cond hom_fixed het_fixed --tau-mem 10 20 40 80 160 --seeds 2 --epochs 30 \
+        --out validation/tau
+    python scripts/run.py --cond hom_fixed het_fixed hom_learned het_learned --seeds 10
+    python scripts/run.py --cond hom_fixed het_fixed hom_learned het_learned --seeds 10 --lr 1e-3 --out control_lr_0.001
+    python scripts/run.py --cond gru --seeds 5 --lr 2e-3
 
 --validate scores on held-out training data, so model selection never touches the test set.
 """
@@ -41,10 +43,10 @@ def save(folder, **r):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cond", choices=[*CONDITIONS, "gru"], nargs="+", required=True)
-    ap.add_argument("--tau-mem", type=float, nargs="+", default=[20.0], help="mean initial membrane time constant, ms")
+    ap.add_argument("--tau-mem", type=float, nargs="+", default=[80.0], help="mean initial membrane time constant, ms")
     ap.add_argument("--seeds", type=int, default=5)
     ap.add_argument("--epochs", type=int, default=50)
-    ap.add_argument("--lr", type=float, default=2e-3)
+    ap.add_argument("--lr", type=float, default=5e-3)
     ap.add_argument("--slope", type=float, default=SpikeFn.slope, help="surrogate gradient, smaller is wider")
     ap.add_argument("--out", help="folder under results/, default: runs or validation")
     ap.add_argument("--validate", action="store_true")

@@ -55,7 +55,7 @@ class Batches:
             yield perm[i * self.batch : (i + 1) * self.batch], int(torch.randint(-20, 21, (1,), generator=self.gen))
 
 
-def fit(x, y, members, seeds, *, epochs=50, batch=256, lr=2e-3, tau_lr=2e-2, rate_reg=1.0, log=None):
+def fit(x, y, members, seeds, *, epochs=50, batch=256, lr=5e-3, tau_lr=2e-2, rate_reg=1.0, log=None):
     """Train all members at once. seeds[m] fixes the batches member m sees. Returns the population and curves."""
     net = Population(members).to(x.device)
     taus = [net.log_tau_syn, net.log_tau_mem]
